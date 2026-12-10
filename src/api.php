@@ -8,7 +8,21 @@ if ($baseDir === false) {
     exit;
 }
 
-// Szuka index.php / index.html, a jak ich nie ma, bierze pierwszy plik
+// Zwraca podfoldery (bez ukrytych), posortowane naturalnie: lab1, lab2, lab10
+function listDirs(string $dir): array
+{
+    $dirs = [];
+    foreach (scandir($dir) as $name) {
+        if ($name[0] === '.') continue;
+        if (is_dir($dir . DIRECTORY_SEPARATOR . $name)) {
+            $dirs[] = $name;
+        }
+    }
+    natsort($dirs);
+    return array_values($dirs);
+}
+
+// Szuka index.php lub index.html w folderze zadania
 function findEntryFile(string $dir): ?string
 {
     foreach (['index.php', 'index.html'] as $name) {
@@ -16,41 +30,45 @@ function findEntryFile(string $dir): ?string
             return $name;
         }
     }
-    foreach (scandir($dir) as $file) {
-        if ($file[0] === '.') continue; // pomija ukryte i . / ..
-        if (is_file($dir . DIRECTORY_SEPARATOR . $file)) {
-            return $file;
+
+     foreach (scandir($dir) as $file) {
+            if ($file[0] === '.') continue; // pomija ukryte i . / ..
+            if (is_file($dir . DIRECTORY_SEPARATOR . $file)) {
+                return $file;
+            }
         }
-    }
+    
     return null;
 }
 
-// Zamienia ścieżkę względną na bezpieczny URL
-function toUrl(string $rel): string
+// Buduje bezpieczny URL: projects/lab1/zad1/index.html
+function toUrl(string ...$parts): string
 {
-    $parts = explode('/', str_replace('\\', '/', $rel));
     return 'projects/' . implode('/', array_map('rawurlencode', $parts));
 }
 
 $result = [];
 
-$it = new RecursiveIteratorIterator(
-    new RecursiveDirectoryIterator($baseDir, FilesystemIterator::SKIP_DOTS),
-    RecursiveIteratorIterator::SELF_FIRST
-);
+foreach (listDirs($baseDir) as $lab) {
+    $labPath = $baseDir . DIRECTORY_SEPARATOR . $lab;
+    $tasks = [];
 
-foreach ($it as $item) {
-    if (!$item->isDir()) continue;
+    foreach (listDirs($labPath) as $zad) {
+        $entry = findEntryFile($labPath . DIRECTORY_SEPARATOR . $zad);
 
-    $rel   = substr($item->getPathname(), strlen($baseDir) + 1);
-    $entry = findEntryFile($item->getPathname());
-    $relUnix = str_replace('\\', '/', $rel);
 
-    $result[] = [
-        'folder' => $relUnix,
-        'file'   => $entry,
-        'url'    => $entry ? toUrl($relUnix . '/' . $entry) : null,
-    ];
+        $tasks[] = [
+            'name' => $zad,
+            'file' => $entry,
+            'url'  => toUrl($lab, $zad, $entry),
+        ];
+    }
+
+        $result[] = [
+            'lab'   => $lab,
+            'tasks' => $tasks,
+        ];
+
 }
 
 echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

@@ -1,14 +1,15 @@
 
 // @ts-check
 
-/** @typedef { { folder: string, file: string | null, url: string | null }} Item */
-/** @typedef { { type: 'success', data: Item[] } | { type: 'error', message: string } } FetchResult */
+/** @typedef { { name: string, file: string | null, url: string | null }} Item */
+/** @typedef { { lab: string, tasks: Item[] } } FetchItem */
+/** @typedef { { type: 'success', data: FetchItem[] } | { type: 'error', message: string } } FetchResult */
 
 import { shortenString, tryCatch } from '../globals.js';
 
 // DocumentList class to manage the list of documents and the preview iframe
 class DocumentList {
-    /** @type {HTMLUListElement} */
+    /** @type {HTMLDivElement} */
     _listElement;
 
     /** @type {HTMLIFrameElement} */
@@ -19,7 +20,7 @@ class DocumentList {
 
     /** 
      * @param {HTMLIFrameElement | null} previewElement 
-     * @param {HTMLUListElement | null} listElement 
+     * @param {HTMLDivElement | null} listElement 
      * @param {HTMLAnchorElement | null} goButton 
      * */
     constructor(previewElement, listElement, goButton) {
@@ -30,17 +31,29 @@ class DocumentList {
         this._goButton = goButton;
     }
 
-    /** @param {Item} item */
-    _createListItem(item) {
-        const li = document.createElement('li');
-        li.textContent =  item.folder + (item.file ? ' → ' + shortenString(item.file, 10) : ' [empty]');
-        this._listElement.appendChild(li);
-
-        if(item.url) {
-            const url = item.url;
-            li.addEventListener('click', () => this._handleListItemClick(li, url));
-        }   
+    /** 
+     * @param {string} lab
+     * @param {Item[]} items
+     * */
+    _createListItem(lab, items) {
+        const details = document.createElement('details');
         
+        const summary = document.createElement('summary');
+        summary.textContent = lab;
+        details.appendChild(summary);
+
+        const ol = document.createElement('ol');
+        items.forEach(item => {
+            const subLi = document.createElement('li');
+            subLi.textContent = shortenString(item.name + ' -> ' + (item.file || ''), 30);
+
+            subLi.addEventListener('click', () => this._handleListItemClick(subLi, item.url || ''));
+            ol.appendChild(subLi);
+        });
+
+        details.appendChild(ol);
+
+         this._listElement.appendChild(details);
     }
 
     /** 
@@ -59,11 +72,11 @@ class DocumentList {
         
     }
 
-    /** @param {Item[]} items */
+    /** @param {FetchItem[]} items */
     _populateList(items) {
         this._listElement.innerHTML = '';
         items.forEach(item => {
-            this._createListItem(item);
+            this._createListItem(item.lab, item.tasks);
         });
     }
 
@@ -103,7 +116,7 @@ class DocumentList {
     }
 }
 
-/** @type {HTMLUListElement | null} */
+/** @type {HTMLDivElement | null} */
 const list = document.querySelector('#list');
 
 /** @type {HTMLIFrameElement | null} */
