@@ -1,0 +1,35 @@
+CREATE DATABASE `project` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_polish_ci */
+/*!80016 DEFAULT ENCRYPTION='N' */;
+
+DROP TABLE IF EXISTS project.posts;
+CREATE TABLE project.posts (
+ id VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ author_id VARCHAR(100) NOT NULL,
+ title VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ body TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NULL,
+ updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NULL,
+ tags json DEFAULT [] NULL,
+ CONSTRAINT posts_pk PRIMARY KEY (id),
+ CONSTRAINT posts_unique_author UNIQUE KEY (author_id),
+ CONSTRAINT posts_users_FK FOREIGN KEY (author_id) REFERENCES project.users(id)
+)
+ENGINE = InnoDB
+DEFAULT CHARSET = utf8mb4
+COLLATE = utf8mb4_polish_ci;
+
+DROP TABLE IF EXISTS project.users;
+CREATE TABLE project.users (
+ id VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ username VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ email VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ password VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+ createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NULL,
+ CONSTRAINT users_pk PRIMARY KEY (id),
+ CONSTRAINT users_unique_username UNIQUE KEY (username),
+ CONSTRAINT users_unique_email UNIQUE KEY (email)
+)
+ENGINE = InnoDB
+DEFAULT CHARSET = utf8mb4
+COLLATE = utf8mb4_polish_ci;
+ 

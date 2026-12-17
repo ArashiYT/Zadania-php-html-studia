@@ -51,7 +51,22 @@ $result = [];
 
 foreach (listDirs($baseDir) as $lab) {
     $labPath = $baseDir . DIRECTORY_SEPARATOR . $lab;
+    $file = findEntryFile($labPath . DIRECTORY_SEPARATOR);
     $tasks = [];
+
+
+     if($file !== null) {
+        $result[] = [
+            'lab'   => $lab,
+            'tasks' => [[
+                'name' => 'index',
+                'file' => $file,
+                'url'  => toUrl($lab, $file),
+            ]],
+        ];
+
+        continue;
+    }
 
     foreach (listDirs($labPath) as $zad) {
         $entry = findEntryFile($labPath . DIRECTORY_SEPARATOR . $zad);
@@ -60,11 +75,11 @@ foreach (listDirs($baseDir) as $lab) {
         $tasks[] = [
             'name' => $zad,
             'file' => $entry,
-            'url'  => toUrl($lab, $zad, $entry),
+            'url'  => toUrl($lab, $zad, $entry ?? ''),
         ];
     }
 
-        $result[] = [
+      $result[] = [
             'lab'   => $lab,
             'tasks' => $tasks,
         ];
