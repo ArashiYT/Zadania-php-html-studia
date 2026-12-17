@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl" >
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="assets/css/index.css" />
+    <script type="module" src="assets/js/index.js" defer></script>
+    <title>Blog Application | Michał Książek 104566</title>
+
+    <?php include 'php/frontend/header.php'; ?>
+
 </head>
+
 <body>
-    
+    <?php include 'php/frontend/navigation.php'; ?>
 </body>
+
 </html>

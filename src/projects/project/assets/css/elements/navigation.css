@@ -1,0 +1,150 @@
+nav {
+  --nav-color: light-dark(hsl(280, 48%, 57%), hsl(280, 63%, 75%));
+  --background-color: light-dark(#cbd5e1 , #0f172a); /* TODO: Dodać light-dark */
+}
+
+.nav {
+  width: 80%;
+  margin-inline: auto;
+  padding-top: 16px;
+  padding-bottom: 12px;
+  background-color: var(--background-color);
+  min-height: 60px;
+
+  box-shadow: 0 0 0 100vmax var(--background-color);
+  clip-path: inset(0 -100vmax);
+}
+
+.nav-element {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-mobile {
+  display: none;
+
+  button {
+    border: 1px solid var(--nav-color);
+    stroke: var(--nav-color);
+    background: transparent;
+    height: 32px;
+    width: 32px;
+    border-radius: 5px;
+
+    #open,
+    #close {
+      display: none;
+
+      &.show {
+        display: block;
+      }
+    }
+
+    &:hover {
+      opacity: 0.8;
+      cursor: pointer;
+    }
+  }
+}
+
+.nav-mobile-content {
+  height: 0;
+  background-color: var(--background-color);
+  box-shadow: 0 0 0 100vmax var(--background-color);
+  clip-path: inset(0 -100vmax);
+  margin-inline: auto;
+  transition: height 0.2s ease-in;
+  width: 80%;
+
+  &.open {
+    height: 210px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding-block: 0.5rem;
+    gap: 1.2rem;
+
+    li {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      padding: 2px;
+      padding-left: 13px;
+
+      &:hover {
+        color: var(--nav-color);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.nav-image {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  img {
+    width: 32px !important;
+  }
+
+  span::first-letter {
+    color: var(--nav-color);
+  }
+}
+
+.nav-links {
+  ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  li:not(:last-child):hover {
+    color: var(--nav-color);
+    text-decoration: underline;
+  }
+
+  li > button {
+    background-color: var(--nav-color);
+    padding: 4px 8px;
+    outline: none;
+    border: 1px solid var(--nav-color);
+    border-radius: 5px;
+    color: light-dark(#000, #020617); /*TODO: Change light color*/
+    font-size: inherit;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--nav-color);
+      cursor: pointer;
+    }
+  }
+}
+
+@media (width <= 850px) {
+  .nav-desktop {
+    display: none !important;
+  }
+
+  .nav-mobile {
+    display: flex;
+  }
+}
+
+@media (width <= 370px) {
+    .nav-image {
+        img {
+            width: 20px !important;
+        }
+
+        span {
+            font-size: 0.8rem;
+        }
+    }
+}
