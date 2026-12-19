@@ -30,7 +30,7 @@
     </div>
     <div class="nav-mobile-content" id="menu-content">
         <ul>
-            <?php include '/libs/navigation-links.php' ?>
+            <?php include 'libs/navigation-links.php' ?>
         </ul>
     </div>
 </nav>
