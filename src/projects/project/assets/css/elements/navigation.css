@@ -1,17 +1,12 @@
-nav {
-  --nav-color: light-dark(hsl(280, 48%, 57%), hsl(280, 63%, 75%));
-  --background-color: light-dark(#cbd5e1 , #0f172a); /* TODO: Dodać light-dark */
-}
-
 .nav {
   width: 80%;
   margin-inline: auto;
   padding-top: 16px;
   padding-bottom: 12px;
-  background-color: var(--background-color);
+  background-color: var(--nav-background-color);
   min-height: 60px;
 
-  box-shadow: 0 0 0 100vmax var(--background-color);
+  box-shadow: 0 0 0 100vmax var(--nav-background-color);
   clip-path: inset(0 -100vmax);
 }
 
@@ -24,8 +19,8 @@ nav {
   display: none;
 
   button {
-    border: 1px solid var(--nav-color);
-    stroke: var(--nav-color);
+    border: 1px solid var(--nav-foreground-color);
+    stroke: var(--nav-foreground-color);
     background: transparent;
     height: 32px;
     width: 32px;
@@ -49,8 +44,8 @@ nav {
 
 .nav-mobile-content {
   height: 0;
-  background-color: var(--background-color);
-  box-shadow: 0 0 0 100vmax var(--background-color);
+  background-color: var(--nav-background-color);
+  box-shadow: 0 0 0 100vmax var(--nav-background-color);
   clip-path: inset(0 -100vmax);
   margin-inline: auto;
   transition: height 0.2s ease-in;
@@ -76,7 +71,7 @@ nav {
       padding-left: 13px;
 
       &:hover {
-        color: var(--nav-color);
+        color: var(--nav-foreground-color);
         text-decoration: underline;
       }
     }
@@ -93,7 +88,7 @@ nav {
   }
 
   span::first-letter {
-    color: var(--nav-color);
+    color: var(--nav-foreground-color);
   }
 }
 
@@ -106,22 +101,22 @@ nav {
   }
 
   li:not(:last-child):hover {
-    color: var(--nav-color);
+    color: var(--nav-foreground-color);
     text-decoration: underline;
   }
 
   li > button {
-    background-color: var(--nav-color);
+    background-color: var(--nav-foreground-color);
     padding: 4px 8px;
     outline: none;
-    border: 1px solid var(--nav-color);
+    border: 1px solid var(--nav-foreground-color);
     border-radius: 5px;
     color: light-dark(#000, #020617); /*TODO: Change light color*/
     font-size: inherit;
 
     &:hover {
       background-color: transparent;
-      color: var(--nav-color);
+      color: var(--nav-foreground-color);
       cursor: pointer;
     }
   }

@@ -1,3 +1,5 @@
+<?php if(!defined('APP_INIT')) die('Access denied!') ?>
+
 <nav>
 
     <div class="nav">

@@ -1,5 +1,5 @@
 <?php
-    if(!defined('APP_INIT')) die('Direct access not permitted');
+    if(!defined('APP_INIT')) die('Access denied!');
     return $PDO = new PDO(
         'mysql:host=localhost;dbname=project',
         getenv('MYSQL_USER'),

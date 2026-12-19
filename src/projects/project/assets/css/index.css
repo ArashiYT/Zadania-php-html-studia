@@ -1,16 +1,1 @@
-@import url('fonts/Poppins.css');
-@import url('elements/navigation.css');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    color-scheme: light dark;
-}
-
-body {
-    background-color: light-dark(#f1f5f9, #020617);
-}
+@import url('elements/__init__.css');
